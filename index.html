@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Forecast – know your Claude limit before you send</title>
+<meta name="description" content="Token Forecast is a free, open-source browser extension that predicts how much of your Claude usage limit a message will use before you send it, and warns you if it won't fit. By Hayrettin Enes Karalı.">
+<link rel="canonical" href="https://h-enes1.github.io/">
+<meta property="og:site_name" content="Token Forecast">
+<meta property="og:title" content="Token Forecast – know your Claude limit before you send">
+<meta property="og:description" content="Free browser extension: predicts how much of your Claude limit a message will use and warns before it won't fit.">
+<meta property="og:url" content="https://h-enes1.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://h-enes1.github.io/ai-assistant-claude/img/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f1e7">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://h-enes1.github.io/#website","name":"Token Forecast","alternateName":["Token Tahmini","Token Forecast for Claude"],"url":"https://h-enes1.github.io/","inLanguage":["en","tr"],"publisher":{"@id":"https://h-enes1.github.io/#me"}},
+ {"@type":"Person","@id":"https://h-enes1.github.io/#me","name":"Hayrettin Enes Karalı","url":"https://h-enes1.github.io/","sameAs":["https://github.com/H-ENES1"]},
+ {"@type":"SoftwareApplication","name":"Token Forecast for Claude","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Opera, Brave","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://h-enes1.github.io/ai-assistant-claude/en/","installUrl":"https://chromewebstore.google.com/detail/chbjpjhmkpgfocnfpdafkakjicdicige","author":{"@id":"https://h-enes1.github.io/#me"}}
+]}
+</script>
+<style>
+:root{--ink:#1d1a16;--mute:#6b6257;--paper:#f6f1e7;--line:#e4dccd;--acc:#d97757}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+main{max-width:720px;margin:0 auto;padding:72px 24px 48px}
+.card{background:#fffdf8;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:36px 32px}
+.top{display:flex;align-items:center;gap:18px}
+.tiko{width:56px;height:68px;image-rendering:pixelated;flex:none}
+h1{font-size:44px;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:20px;margin:22px 0 8px}
+.tr{color:var(--mute);margin:0 0 26px}
+ul{padding-left:20px;margin:0 0 28px}
+li{margin:6px 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+a.btn{display:inline-block;padding:12px 18px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;background:#fff}
+a.btn.main{background:var(--acc);color:#fff}
+a.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+footer{margin-top:28px;color:var(--mute);font-size:14px;text-align:center}
+footer a{color:inherit}
+@media (max-width:520px){h1{font-size:34px}.card{padding:26px 20px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="card">
+  <div class="top">
+   <svg class="tiko" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 17" shape-rendering="crispEdges"><rect x="4" y="15" width="1" height="1" fill="#3b2415"/><rect x="5" y="15" width="1" height="1" fill="#f28c28"/><rect x="8" y="15" width="1" height="1" fill="#f28c28"/><rect x="9" y="15" width="1" height="1" fill="#3b2415"/><rect x="3" y="16" width="3" height="1" fill="#3b2415"/><rect x="8" y="16" width="3" height="1" fill="#3b2415"/><rect x="1" y="11" width="1" height="1" fill="#3b2415"/><rect x="2" y="11" width="1" height="1" fill="#f28c28"/><rect x="1" y="12" width="1" height="1" fill="#3b2415"/><rect x="2" y="12" width="1" height="1" fill="#f28c28"/><rect x="1" y="13" width="1" height="1" fill="#3b2415"/><rect x="2" y="13" width="1" height="1" fill="#f28c28"/><rect x="1" y="14" width="2" height="1" fill="#3b2415"/><rect x="11" y="11" width="1" height="1" fill="#f28c28"/><rect x="12" y="11" width="1" height="1" fill="#3b2415"/><rect x="11" y="12" width="1" height="1" fill="#f28c28"/><rect x="12" y="12" width="1" height="1" fill="#3b2415"/><rect x="11" y="13" width="1" height="1" fill="#f28c28"/><rect x="12" y="13" width="1" height="1" fill="#3b2415"/><rect x="11" y="14" width="2" height="1" fill="#3b2415"/><rect x="3" y="11" width="1" height="1" fill="#3b2415"/><rect x="4" y="11" width="6" height="1" fill="#f28c28"/><rect x="10" y="11" width="1" height="1" fill="#3b2415"/><rect x="3" y="12" width="1" height="1" fill="#3b2415"/><rect x="4" y="12" width="1" height="1" fill="#f28c28"/><rect x="5" y="12" width="2" height="1" fill="#6fcf8a"/><rect x="7" y="12" width="1" height="1" fill="#ffd84a"/><rect x="8" y="12" width="1" height="1" fill="#e0533a"/><rect x="9" y="12" width="1" height="1" fill="#f28c28"/><rect x="10" y="12" width="1" height="1" fill="#3b2415"/><rect x="3" y="13" width="1" height="1" fill="#3b2415"/><rect x="4" y="13" width="6" height="1" fill="#f28c28"/><rect x="10" y="13" width="1" height="1" fill="#3b2415"/><rect x="3" y="14" width="8" height="1" fill="#3b2415"/><rect x="2" y="2" width="10" height="1" fill="#3b2415"/><rect x="1" y="3" width="1" height="1" fill="#3b2415"/><rect x="2" y="3" width="10" height="1" fill="#f28c28"/><rect x="12" y="3" width="1" height="1" fill="#3b2415"/><rect x="1" y="4" width="1" height="1" fill="#3b2415"/><rect x="2" y="4" width="1" height="1" fill="#f28c28"/><rect x="3" y="4" width="2" height="1" fill="#ffc98b"/><rect x="5" y="4" width="7" height="1" fill="#f28c28"/><rect x="12" y="4" width="1" height="1" fill="#3b2415"/><rect x="1" y="5" width="1" height="1" fill="#3b2415"/><rect x="2" y="5" width="10" height="1" fill="#f28c28"/><rect x="12" y="5" width="1" height="1" fill="#3b2415"/><rect x="1" y="6" width="1" height="1" fill="#3b2415"/><rect x="2" y="6" width="10" height="1" fill="#f28c28"/><rect x="12" y="6" width="1" height="1" fill="#3b2415"/><rect x="1" y="7" width="1" height="1" fill="#3b2415"/><rect x="2" y="7" width="1" height="1" fill="#ff8f70"/><rect x="3" y="7" width="1" height="1" fill="#f28c28"/><rect x="4" y="7" width="1" height="1" fill="#3b2415"/><rect x="5" y="7" width="4" height="1" fill="#f28c28"/><rect x="9" y="7" width="1" height="1" fill="#3b2415"/><rect x="10" y="7" width="1" height="1" fill="#f28c28"/><rect x="11" y="7" width="1" height="1" fill="#ff8f70"/><rect x="12" y="7" width="1" height="1" fill="#3b2415"/><rect x="1" y="8" width="1" height="1" fill="#3b2415"/><rect x="2" y="8" width="3" height="1" fill="#f28c28"/><rect x="5" y="8" width="4" height="1" fill="#3b2415"/><rect x="9" y="8" width="3" height="1" fill="#f28c28"/><rect x="12" y="8" width="1" height="1" fill="#3b2415"/><rect x="1" y="9" width="1" height="1" fill="#3b2415"/><rect x="2" y="9" width="10" height="1" fill="#f28c28"/><rect x="12" y="9" width="1" height="1" fill="#3b2415"/><rect x="2" y="10" width="10" height="1" fill="#3b2415"/><rect x="6" y="0" width="2" height="1" fill="#ffd84a"/><rect x="6" y="1" width="2" height="1" fill="#3b2415"/><rect x="3" y="5" width="2" height="2" fill="#3b2415"/><rect x="9" y="5" width="2" height="2" fill="#3b2415"/><rect x="3" y="5" width="1" height="1" fill="#fff"/><rect x="9" y="5" width="1" height="1" fill="#fff"/></svg>
+   <h1>Know before<br>you <em>send.</em></h1>
+  </div>
+  <p class="lede"><strong>Token Forecast</strong> is a free, open-source browser extension for claude.ai. Before you hit send, it tells you how much of your 5-hour and weekly limit the message will use, and warns you if it won't fit, so your work doesn't stop halfway.</p>
+  <p class="tr" lang="tr"><strong>Token Tahmini:</strong> mesajı göndermeden önce Claude limitinin ne kadarını yiyeceğini söyler, sığmayacaksa önceden uyarır.</p>
+  <ul>
+   <li>Counts the whole chat history, attachments, cache and peak hours, not just your text</li>
+   <li>Shows what you can still do with what's left of your limit</li>
+   <li>Learns your plan's real limit from your own usage; works on Free, Pro, Team and Max</li>
+   <li>Everything stays on your device; no account, no tracking</li>
+  </ul>
+  <div class="btns">
+   <a class="btn main" href="https://chromewebstore.google.com/detail/chbjpjhmkpgfocnfpdafkakjicdicige">Add to Chrome, free</a>
+   <a class="btn" href="/ai-assistant-claude/en/">Product page</a>
+   <a class="btn" href="/ai-assistant-claude/" lang="tr">Türkçe</a>
+   <a class="btn" href="https://github.com/H-ENES1/ai-assistant-claude">Source code</a>
+  </div>
+ </div>
+ <footer>Made by Hayrettin Enes Karalı · <a href="https://github.com/H-ENES1">GitHub</a> · Not affiliated with Anthropic.</footer>
+</main>
+</body>
+</html>
